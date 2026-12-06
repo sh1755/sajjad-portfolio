@@ -24,6 +24,8 @@ For the personal research website, visit [sajjad-portfolio](https://sajjad-portf
 | [ROS2-Forward-Inverse-Kinematics-repository](https://github.com/sh1755/ROS2-Forward-Inverse-Kinematics-repository) | Forward and inverse kinematics of a 7-DoF arm | ROS 2, FK/IK, Python, RViz |
 | [PGAG-Robotic-Manipulation](https://github.com/sh1755/PGAG-Robotic-Manipulation) | Structured robot task execution and manipulation | Planning, action grammars, simulation |
 | [G1-LLM-Humanoid-HRI-MuJoCo](https://github.com/sh1755/G1-LLM-Humanoid-HRI-MuJoCo) | Humanoid arm gestures and safe action execution in simulation | Unitree G1, MuJoCo, control |
+| [Unitree Go2 – Quadruped Locomotion & HRI](https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI) | Joint-level PD control, model-based locomotion, closed-loop geometric trajectory tracking and simulated inspection missions | Unitree Go2, Python, MuJoCo, optional ROS 2 Humble |
+| [Clearpath Husky – Python EKF-SLAM](https://github.com/sh1755/Husky-Python-SLAM) | Landmark-based EKF-SLAM, LiDAR occupancy grid mapping, manual and waypoint control, and comparison against wheel odometry | Clearpath Husky, Python, NumPy, PyBullet, LiDAR, EKF-SLAM |
 
 ## 03 — LLMs, RAG and Intelligent Agents
 
@@ -51,6 +53,8 @@ For the personal research website, visit [sajjad-portfolio](https://sajjad-portf
 | [ROS2-Forward-Inverse-Kinematics-repository](https://github.com/sh1755/ROS2-Forward-Inverse-Kinematics-repository) | Practical teaching example of robot FK and IK |
 | [ROS2-Panda-Pick-and-Place](https://github.com/sh1755/ROS2-Panda-Pick-and-Place) | Practical teaching example for robot motion planning |
 | [sajjad-portfolio](https://github.com/sh1755/sajjad-portfolio) | Research website source and academic portfolio |
+| [Unitree-Go2-Quadruped-Locomotion-HRI](https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI) | Practical quadruped actuator control, locomotion and trajectory tracking laboratory |
+| [Husky-Python-SLAM](https://github.com/sh1755/Husky-Python-SLAM) | Introductory SLAM lecture, lab guide and reproducible mapping and localization experiments |
 
 ---
 
@@ -78,6 +82,8 @@ Add descriptive lowercase topics using **Repository → About → Edit** (keep o
 | Franka MediaPipe | `franka-panda`, `mediapipe`, `gesture-recognition`, `human-robot-interaction`, `ros2` |
 | PGAG | `robot-manipulation`, `task-planning`, `embodied-ai`, `robotics` |
 | Panda Pick and Place | `ros2`, `moveit2`, `robot-manipulation`, `robotics` |
+| Unitree Go2 | `quadruped-robotics`, `unitree-go2`, `locomotion`, `mujoco`, `robot-control`, `ros2` |
+| Husky Python SLAM | `slam`, `ekf-slam`, `lidar`, `pybullet`, `mobile-robotics`, `occupancy-grid`, `python` |
 | ConstructRAG | `rag`, `llm`, `langchain`, `faiss`, `construction-ai` |
 | Multimodal KG-RAG | `multimodal-rag`, `knowledge-graph`, `document-ai`, `computer-vision` |
 | Energy recommender | `recommender-systems`, `explainable-ai`, `energy`, `machine-learning` |
