@@ -26,6 +26,7 @@ For the personal research website, visit [sajjad-portfolio](https://sajjad-portf
 | [G1-LLM-Humanoid-HRI-MuJoCo](https://github.com/sh1755/G1-LLM-Humanoid-HRI-MuJoCo) | Humanoid arm gestures and safe action execution in simulation | Unitree G1, MuJoCo, control |
 | [Unitree Go2 – Quadruped Locomotion & HRI](https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI) | Joint-level PD control, model-based locomotion, closed-loop geometric trajectory tracking and simulated inspection missions | Unitree Go2, Python, MuJoCo, optional ROS 2 Humble |
 | [Clearpath Husky – Python EKF-SLAM](https://github.com/sh1755/Husky-Python-SLAM) | Landmark-based EKF-SLAM, LiDAR occupancy grid mapping, manual and waypoint control, and comparison against wheel odometry | Clearpath Husky, Python, NumPy, PyBullet, LiDAR, EKF-SLAM |
+| [TurtleBot4 – ROS 2 Gazebo SLAM Comparison](https://github.com/sh1755/TurtleBot4-ROS2-Gazebo-SLAM-Comparison) | Compare odometry mapping, incremental ICP-SLAM and Graph-SLAM; explore AMCL and autonomous navigation | TurtleBot4, ROS 2 Humble, Gazebo Fortress, LiDAR, Python, Nav2 |
 
 ## 03 — LLMs, RAG and Intelligent Agents
 
@@ -55,6 +56,7 @@ For the personal research website, visit [sajjad-portfolio](https://sajjad-portf
 | [sajjad-portfolio](https://github.com/sh1755/sajjad-portfolio) | Research website source and academic portfolio |
 | [Unitree-Go2-Quadruped-Locomotion-HRI](https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI) | Practical quadruped actuator control, locomotion and trajectory tracking laboratory |
 | [Husky-Python-SLAM](https://github.com/sh1755/Husky-Python-SLAM) | Introductory SLAM lecture, lab guide and reproducible mapping and localization experiments |
+| [TurtleBot4-ROS2-Gazebo-SLAM-Comparison](https://github.com/sh1755/TurtleBot4-ROS2-Gazebo-SLAM-Comparison) | SLAM algorithm comparison, map saving, particle-filter localization and navigation laboratory |
 
 ---
 
@@ -84,6 +86,7 @@ Add descriptive lowercase topics using **Repository → About → Edit** (keep o
 | Panda Pick and Place | `ros2`, `moveit2`, `robot-manipulation`, `robotics` |
 | Unitree Go2 | `quadruped-robotics`, `unitree-go2`, `locomotion`, `mujoco`, `robot-control`, `ros2` |
 | Husky Python SLAM | `slam`, `ekf-slam`, `lidar`, `pybullet`, `mobile-robotics`, `occupancy-grid`, `python` |
+| TurtleBot4 SLAM | `robotics`, `ros2`, `gazebo`, `turtlebot4`, `slam`, `lidar`, `nav2`, `amcl` |
 | ConstructRAG | `rag`, `llm`, `langchain`, `faiss`, `construction-ai` |
 | Multimodal KG-RAG | `multimodal-rag`, `knowledge-graph`, `document-ai`, `computer-vision` |
 | Energy recommender | `recommender-systems`, `explainable-ai`, `energy`, `machine-learning` |
