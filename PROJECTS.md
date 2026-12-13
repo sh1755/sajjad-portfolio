@@ -20,6 +20,7 @@ For the personal research website, visit [sajjad-portfolio](https://sajjad-portf
 
 | Project | Main focus | Key technologies |
 | --- | --- | --- |
+| [MiniVLA – Vision–Language–Action Robotic Manipulation](https://github.com/sh1755/MiniVLA-Vision-Language-Action-Robotic-Manipulation) | End-to-end language-conditioned grasping, imitation learning and closed-loop simulation; 30/30 successful trials on familiar instructions | PyTorch, CNN, GRU, FiLM, PyBullet, Franka Panda |
 | [ROS2-Panda-Pick-and-Place](https://github.com/sh1755/ROS2-Panda-Pick-and-Place) | Panda pick-and-place planning-scene demo | ROS 2 Humble, MoveIt 2, RViz, Python |
 | [ROS2-Forward-Inverse-Kinematics-repository](https://github.com/sh1755/ROS2-Forward-Inverse-Kinematics-repository) | Forward and inverse kinematics of a 7-DoF arm | ROS 2, FK/IK, Python, RViz |
 | [PGAG-Robotic-Manipulation](https://github.com/sh1755/PGAG-Robotic-Manipulation) | Structured robot task execution and manipulation | Planning, action grammars, simulation |
