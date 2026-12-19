@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Projects & Code",
-  description: "Research software and teaching repositories: MiniVLA, SLAM, Franka Panda gesture control, action grammars, LLM-driven HRI, ROS 2 MoveIt and kinematics examples.",
+  description: "Research software and teaching repositories: Unitree Go2 and G1 in MuJoCo, MiniVLA, SLAM, Franka Panda gesture control, action grammars, LLM-driven HRI, ROS 2 MoveIt and kinematics examples.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
             <SectionHeading
               label="Research-led teaching"
               title={<span id="teaching-code">Teaching packages</span>}
-              intro="Explore mapping, navigation and robotic arms in simulation. Start with Python and PyBullet or work through the ROS 2 labs."
+              intro="Control a Unitree robot dog or humanoid in MuJoCo, then explore mapping, navigation and manipulation in PyBullet and ROS 2."
             />
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">

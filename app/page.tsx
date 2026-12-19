@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { repos } from "@/content/projects";
+import { repos, go2Paths } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { siteConfig } from "@/content/siteConfig";
 import { themes, caseStudies, flagshipSlugs, researchFocusGroups } from "@/content/research";
@@ -135,6 +135,34 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <section aria-labelledby="unitree-labs" className="mt-4 grid items-center gap-8 rounded-2xl bg-ink p-6 text-paper sm:p-8 lg:grid-cols-[1fr_1.2fr]">
+            <div>
+              <p className="label text-signal">MuJoCo simulation</p>
+              <h3 id="unitree-labs" className="mt-3 text-2xl font-semibold tracking-tight">Unitree robotics labs</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                How closely can a robot dog follow a path? The Go2 stayed within 0.3 cm of its circular route on average. Sharp turns proved harder.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-signal">
+                <Link href="/projects/#unitree-go2" className="hover:underline">Go2 robot dog →</Link>
+                <Link href="/projects/#unitree-g1" className="hover:underline">G1 humanoid gestures →</Link>
+              </div>
+            </div>
+            <figure className="min-w-0 rounded-xl bg-white/5 p-4">
+              <figcaption className="text-sm text-slate-300">Go2 · Mean distance from the planned path</figcaption>
+              <ul className="mt-5 flex flex-wrap justify-center gap-y-5">
+                {go2Paths.map(({ name, path, meanCm }) => (
+                  <li key={name} className="w-1/3 text-center sm:w-1/5">
+                    <svg aria-hidden="true" viewBox="0 0 64 40" className="mx-auto h-9 text-signal">
+                      <path d={path} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    </svg>
+                    <span className="mt-2 block text-xs text-slate-300">{name}</span>
+                    <span className="font-mono text-sm">{meanCm} cm</span>
+                  </li>
+                ))}
+              </ul>
+              <a href="https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI#7-validated-results" className="mt-5 inline-block text-xs text-signal hover:underline">View simulation results ↗</a>
+            </figure>
+          </section>
         </Container>
       </section>
 
