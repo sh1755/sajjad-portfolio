@@ -30,33 +30,30 @@ export interface TeachingArea {
 
 export const currentTeaching: TeachingArea[] = [
   {
-    title: "Robotics, Automation and Control Engineering",
-    context: "University of Brighton",
-  },
-  {
-    title: "Machine Learning",
-    context: "University of Brighton",
-    level: "Level 6",
-  },
-  {
-    title: "Introduction to Programming (CI401)",
-    context: "University of Brighton",
-  },
-  {
-    title: "Working in the Computing Industry (CI453)",
-    context: "University of Brighton",
+    title: "Human–Robot Interaction",
+    context: "RO603 · Lectures and labs",
+    topics: ["Plan a robot arm’s path and test how it responds to gestures or speech.", "Measure response time and task success in simulation."],
   },
   {
     title: "Enterprise Networking",
-    context: "University of Brighton",
+    context: "EO601 · Practical labs",
+    topics: ["Write Python scripts to query APIs and process network data.", "Explore automation, virtualisation and software-defined networking."],
   },
   {
-    title: "Cyber Security Management",
-    context: "University of Brighton",
+    title: "Cyber Security",
+    context: "XE774 · Guest teaching",
+    topics: ["Examine common threats and discuss how to recognise suspicious behaviour."],
+  },
+  {
+    title: "ROS 2 Bootcamp",
+    context: "Six-week practical series",
+    topics: ["Connect publishers and subscribers, inspect coordinate frames in RViz and test robot motion in simulation."],
   },
 ];
 
 export const pastTeaching: TeachingArea[] = [
+  { title: "Machine Learning", context: "University of Brighton · Level 6" },
+  { title: "Introduction to Programming (CI401) and Working in the Computing Industry (CI453)", context: "University of Brighton · Teaching assistant" },
   {
     title: "Physics, Mathematics, Engineering and Programming",
     context: "Kaplan International Pathways",
@@ -74,4 +71,5 @@ export const practice = [
   { title: "Assessment and feedback", text: "Coursework and practical assessment with written feedback focused on the next improvement." },
 ];
 
-export const workshops = ["ROS 2 fundamentals", "Forward and inverse kinematics", "MoveIt 2 motion planning", "Robot simulation in RViz and PyBullet", "Python for engineers"];
+export const workshops = ["Gesture control with MediaPipe and ROS 2", "SLAM for mobile robots", "Forward and inverse kinematics", "MoveIt 2 motion planning", "Robot simulation in RViz and PyBullet", "Python for engineers"];
+

@@ -73,7 +73,7 @@ export default function HomePage() {
                 </ButtonLink>
                 {siteConfig.cvPath && (
                   <ButtonLink href={asset(siteConfig.cvPath)} variant="ghost">
-                    CV
+                    Download CV
                   </ButtonLink>
                 )}
               </div>
@@ -337,3 +337,4 @@ export default function HomePage() {
     </>
   );
 }
+

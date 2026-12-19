@@ -12,7 +12,7 @@ export const siteConfig = {
   locale: "en_GB",
   email: "s.hussain4@brighton.ac.uk",
   /** Set to a file in /public (e.g. "/cv/Sajjad-Hussain-CV.pdf") to show CV buttons. */
-  cvPath: null as string | null,
+  cvPath: "/cv/Sajjad-Hussain-CV.pdf",
   links: {
     github: "https://github.com/sh1755",
     linkedin: "https://www.linkedin.com/in/880sajjad-hussain/",
@@ -32,3 +32,4 @@ export const siteConfig = {
     { href: "/about/", label: "About" },
   ],
 } as const;
+

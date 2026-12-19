@@ -97,10 +97,14 @@ export const repos: Repo[] = [
   {
     id: "minivla",
     name: "MiniVLA-Embodied-AI-Robotic-Manipulation",
-    title: "MiniVLA · Learning to pick up a cube",
+    title: "MiniVLA · Learning to grasp from demonstrations",
+    links: [
+      { label: "Model and maths", href: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation#how-the-model-works" },
+      { label: "Franka lab results", href: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation#what-the-lab-run-showed" },
+    ],
     url: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation",
     problem: "Can a robot learn which cube to pick up from a camera image, a short instruction and a few demonstrations?",
-    solution: "I trained a vision–language–action model to predict the next movement and whether to close the gripper. It completes picks in a five-colour PyBullet scene. On the Franka Panda, I recorded demonstrations and previewed predictions live. Autonomous grasping on hardware is still unverified.",
+    solution: "Given an instruction such as “pick up the black cube”, MiniVLA combines the camera image and gripper state with the text to predict a 3D movement and whether to close the gripper. It completes picks in a five-colour PyBullet scene. On the Franka Panda, I trained a policy from recorded demonstrations and previewed its predictions live. Autonomous grasping on hardware remains unverified.",
     tags: [
       "Imitation learning",
       "PyBullet",
@@ -248,3 +252,4 @@ export const repos: Repo[] = [
     },
   },
 ];
+

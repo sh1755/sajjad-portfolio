@@ -61,9 +61,9 @@ export default function TeachingPage() {
         <Container className="grid gap-14 py-20 lg:grid-cols-[1fr_1.5fr] lg:py-24">
           <Reveal>
             <SectionHeading
-              label="Current teaching"
+              label="Teaching · 2026–27"
               title={<span id="modules">University of Brighton</span>}
-              intro="Teaching contributions in the School of Architecture, Technology and Engineering and in computing."
+              intro="In my robotics labs, students can ask a simulated Unitree G1 to wave or program a Go2 to follow a route. They then use timing and tracking data to explain how well the robot performed."
             />
           </Reveal>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -75,6 +75,7 @@ export default function TeachingPage() {
                     {m.context}
                     {m.level ? ` · ${m.level}` : ""}
                   </p>
+                  {m.topics && <p className="mt-3 text-sm leading-relaxed text-slate-700">{m.topics.join(" ")}</p>}
                 </li>
               </Reveal>
             ))}
@@ -173,3 +174,4 @@ export default function TeachingPage() {
     </>
   );
 }
+

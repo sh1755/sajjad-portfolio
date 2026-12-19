@@ -52,15 +52,10 @@ export const education = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  {
-    group: "Robotics",
-    items: ["ROS 2", "MoveIt 2", "MoveIt Servo", "Franka Emika Panda", "libfranka", "Robot kinematics", "Motion planning", "Manipulation"],
-  },
-  {
-    group: "AI & learning",
-    items: ["PyTorch", "TensorFlow", "CNNs", "Reinforcement learning", "LLMs", "VLMs", "Retrieval-augmented generation"],
-  },
-  { group: "Computer vision", items: ["OpenCV", "MediaPipe", "Hand & body-pose tracking", "Depth sensing"] },
-  { group: "Simulation", items: ["PyBullet", "MuJoCo", "NVIDIA Isaac Sim / Isaac Lab", "RViz 2"] },
-  { group: "Programming", items: ["Python", "C++", "MATLAB"] },
+  { group: "Robot control", items: ["ROS 2 Humble", "MoveIt 2", "MoveIt Servo", "libfranka", "Kinematics", "PID control", "Motion planning"] },
+  { group: "Robot learning", items: ["PyTorch", "TensorFlow", "CNNs", "GRUs", "Imitation learning", "Reinforcement learning", "Vision–language–action models"] },
+  { group: "Perception & language", items: ["OpenCV", "MediaPipe", "RealSense D435i", "Hand and body tracking", "LLMs", "VLMs", "Retrieval-augmented generation"] },
+  { group: "Mapping & navigation", items: ["EKF-SLAM", "Graph SLAM", "ICP scan matching", "Occupancy grids", "Nav2", "TF2"] },
+  { group: "Simulation & visualisation", items: ["PyBullet", "MuJoCo", "Gazebo", "NVIDIA Isaac Sim / Isaac Lab", "RViz 2"] },
+  { group: "Programming & tools", items: ["Python", "C++", "MATLAB", "Git", "Linux", "REST APIs"] },
 ];
