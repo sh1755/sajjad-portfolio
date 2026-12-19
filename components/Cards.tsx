@@ -1,3 +1,4 @@
+import { MiniVLALinks } from "@/components/MiniVLALinks";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Cpu, Monitor, Bot, Layers } from "lucide-react";
@@ -144,6 +145,7 @@ export function RepoCard({ r, large }: { r: Repo; large?: boolean }) {
         </div>
         <p className="mt-4 text-xs text-slate-500">Status: {r.status}</p>
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+          {r.id === "minivla" ? <MiniVLALinks /> : (
           <a
             href={r.url}
             target="_blank"
@@ -154,6 +156,7 @@ export function RepoCard({ r, large }: { r: Repo; large?: boolean }) {
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
+          )}
           {r.links?.map((l) => (
             <Link key={l.href} href={l.href} className="inline-flex items-center gap-1 text-sm font-medium text-signal-deep hover:underline">
               {l.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -166,3 +169,4 @@ export function RepoCard({ r, large }: { r: Repo; large?: boolean }) {
 }
 
 export { Pipeline };
+

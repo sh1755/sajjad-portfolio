@@ -30,6 +30,12 @@ export interface Repo {
   highlights?: string[];
 }
 
+const miniRepo = "MiniVLA-Embodied-AI-Robotic-Manipulation";
+export const miniVLA = {
+  code: `https://github.com/sh1755/${miniRepo}`,
+  website: `https://sh1755.github.io/${miniRepo}/`,
+};
+
 export const go2Paths = [
   { name: "Circle", path: "M32 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32", meanCm: "0.3" },
   { name: "Triangle", path: "M32 4L12 36H52Z", meanCm: "0.9" },
@@ -96,13 +102,13 @@ export const repos: Repo[] = [
   },
   {
     id: "minivla",
-    name: "MiniVLA-Embodied-AI-Robotic-Manipulation",
+    name: miniRepo,
     title: "MiniVLA · Learning to grasp from demonstrations",
     links: [
       { label: "Model and maths", href: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation#how-the-model-works" },
       { label: "Franka lab results", href: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation#what-the-lab-run-showed" },
     ],
-    url: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation",
+    url: miniVLA.code,
     problem: "Can a robot learn which cube to pick up from a camera image, a short instruction and a few demonstrations?",
     solution: "Given an instruction such as “pick up the black cube”, MiniVLA combines the camera image and gripper state with the text to predict a 3D movement and whether to close the gripper. It completes picks in a five-colour PyBullet scene. On the Franka Panda, I trained a policy from recorded demonstrations and previewed its predictions live. Autonomous grasping on hardware remains unverified.",
     tags: [

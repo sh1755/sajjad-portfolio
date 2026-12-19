@@ -1,3 +1,4 @@
+import { MiniVLALinks } from "@/components/MiniVLALinks";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
@@ -108,7 +109,7 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 lg:grid-cols-2 lg:grid-rows-2">
             {recent.map((project, i) => (
-              <Link key={project.id} href={`/projects/#${project.id}`}
+              <article key={project.id}
                 className={`group relative flex flex-col justify-center overflow-hidden rounded-2xl p-6 transition-shadow hover:shadow-lg sm:p-8 ${i === 0 ? "bg-ink text-paper lg:row-span-2" : i === 1 ? "bg-cyan-50" : "bg-indigo-50"}`}>
                 {i === 0 && (
                   <div className="relative mb-6">
@@ -129,10 +130,15 @@ export default function HomePage() {
                 )}
                 <span className={`label ${i === 0 ? "text-signal" : "text-slate-600"}`}>{["Robot learning", "Python lab", "ROS 2 lab"][i]}</span>
                 <h3 className="mt-3 flex items-start justify-between gap-4 text-xl font-semibold tracking-tight">
-                  {project.title}<ArrowRight className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
+                  <Link href={`/projects/#${project.id}`} className="after:absolute after:inset-0">{project.title}</Link><ArrowRight className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
                 </h3>
                 <p className={`mt-2 text-sm leading-relaxed ${i === 0 ? "text-slate-300" : "text-slate-600"}`}>{project.problem}</p>
-              </Link>
+                {project.id === "minivla" && (
+                  <div className="relative mt-5 border-t border-white/15 pt-5">
+                    <MiniVLALinks dark />
+                  </div>
+                )}
+              </article>
             ))}
           </div>
           <section aria-labelledby="unitree-labs" className="mt-4 grid items-center gap-8 rounded-2xl bg-ink p-6 text-paper sm:p-8 lg:grid-cols-[1fr_1.2fr]">

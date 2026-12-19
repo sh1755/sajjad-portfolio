@@ -1,3 +1,4 @@
+import { MiniVLALinks } from "@/components/MiniVLALinks";
 import type { Metadata } from "next";
 import { GraduationCap, FlaskConical, Code2, MessageSquareText, Award } from "lucide-react";
 import { teachingPhilosophy, teachingAreas, practice, workshops } from "@/content/teaching";
@@ -118,7 +119,28 @@ export default function TeachingPage() {
               intro="Use MuJoCo to study how the Unitree Go2 follows a path and how the G1 responds to speech. The other labs cover SLAM and robotic arms in Python and ROS 2."
             />
           </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <article id="minivla-training" className="mt-10 rounded-2xl bg-ink p-6 text-paper sm:p-8">
+            <p className="label text-signal">MiniVLA · PyBullet lab</p>
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight">Train a robot to pick the cube you name</h3>
+            <p className="mt-3 max-w-3xl leading-relaxed text-slate-300">
+              Start with “pick up the blue cube”. Explore how the model combines the instruction, camera image and gripper state, then test it with a new arrangement of cubes.
+            </p>
+            <ol className="my-6 grid gap-4 sm:grid-cols-3">
+              {[
+                ["Collect", "Generate 120 simulated demonstrations."],
+                ["Train", "Train the policy for 30 epochs."],
+                ["Evaluate", "Run 30 trials with a different seed and plot the results."],
+              ].map(([step, detail], i) => (
+                <li key={step} className="border-t border-white/20 pt-4">
+                  <span className="mr-2 font-mono text-sm text-signal">0{i + 1}</span>
+                  <strong className="font-semibold">{step}</strong>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{detail}</p>
+                </li>
+              ))}
+            </ol>
+            <MiniVLALinks dark />
+          </article>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
             {teachingRepos.map((r) => (
               <RepoCard key={r.id} r={r} />
             ))}
