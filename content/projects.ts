@@ -30,7 +30,47 @@ export interface Repo {
   highlights?: string[];
 }
 
+export const go2Paths = [
+  { name: "Circle", path: "M32 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32", meanCm: "0.3" },
+  { name: "Triangle", path: "M32 4L12 36H52Z", meanCm: "0.9" },
+  { name: "Square", path: "M16 4H48V36H16Z", meanCm: "0.9" },
+  { name: "Zigzag", path: "M5 34L18 6L32 34L46 6L59 34", meanCm: "1.4" },
+  { name: "Figure eight", path: "M32 20C-4 -25 -4 65 32 20S68 65 32 20Z", meanCm: "0.7" },
+];
+
 export const repos: Repo[] = [
+  {
+    id: "unitree-go2",
+    name: "Unitree-Go2-Quadruped-Locomotion-HRI",
+    title: "Unitree Go2 · Robot dog locomotion",
+    url: "https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI",
+    problem: "How can a four-legged robot follow a route while staying upright through turns?",
+    solution: "Start with the 12 joint actuators, tune the PD controller and practise standing, trotting, turning and sidestepping. Track a straight line, circle, triangle, square, zigzag or figure eight. Finish with a four-stop inspection and return home. The dashboard shows joint motion and tracking errors, and each run produces a CSV log.",
+    tags: ["MuJoCo", "Python", "PD control", "ROS 2 optional"],
+    mode: "simulation",
+    status: "Teaching lab · 5 of 5 inspection goals reached in simulation",
+    category: "teaching",
+    featured: true,
+    links: [
+      { label: "Trotting demo", href: "https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI/blob/main/animations/03_quadruped_trotting.gif" },
+      { label: "Circle demo", href: "https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI/blob/main/animations/04_circular_trajectory.gif" },
+      { label: "Dashboard", href: "https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI/blob/main/docs/images/dashboard_trajectory.png" },
+      { label: "Results", href: "https://github.com/sh1755/Unitree-Go2-Quadruped-Locomotion-HRI#7-validated-results" },
+    ],
+  },
+  {
+    id: "unitree-g1",
+    name: "G1-LLM-Humanoid-HRI-MuJoCo",
+    title: "Unitree G1 · Language and gestures",
+    url: "https://github.com/sh1755/G1-LLM-Humanoid-HRI-MuJoCo",
+    problem: "How should a humanoid respond to a spoken or typed request such as “wave your right hand”?",
+    solution: "Compare a rule-based parser with an optional language model. A ROS 2 node checks each proposed action before the simulated G1 waves, points, bows or raises its arms. Students can test rejected commands, monitor latency and trigger an emergency stop. The base stays fixed throughout the exercise.",
+    tags: ["MuJoCo", "ROS 2 Humble", "Speech", "LLMs"],
+    mode: "simulation",
+    status: "Teaching lab · Upper-body gestures",
+    category: "teaching",
+    featured: true,
+  },
   {
     id: "franka-bodypose",
     name: "Franka_MediaPipe_BodyPose_HandGesture_Control",
