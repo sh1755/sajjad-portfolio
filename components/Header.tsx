@@ -38,22 +38,24 @@ export function Header() {
     return h === "/" ? p === "/" : p === h || p.startsWith(h + "/");
   };
 
+  const light = isActive("/projects/");
+
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled || open || isActive("/teaching/") ? "border-b border-white/10 bg-ink/90 backdrop-blur-md" : "bg-transparent",
+        light ? "border-b border-slate-200 bg-white/95 backdrop-blur-md" : scrolled || open || isActive("/teaching/") ? "border-b border-white/10 bg-ink/90 backdrop-blur-md" : "bg-transparent",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-paper focus:px-3 focus:py-2 focus:text-ink">
         Skip to content
       </a>
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-site items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-3 text-paper">
+        <Link href="/" className={cn("flex items-center gap-3", light ? "text-ink" : "text-paper")}>
           <Monogram className="h-8 w-8 ring-1 ring-white/15 rounded-[7px]" />
           <span className="text-sm font-semibold tracking-tight">
             Sajjad Hussain
-            <span className="hidden font-normal text-slate-400 sm:inline"> · Robotics & AI</span>
+            <span className={cn("hidden font-normal sm:inline", light ? "text-slate-600" : "text-slate-400")}> · Robotics & AI</span>
           </span>
         </Link>
 
@@ -65,11 +67,13 @@ export function Header() {
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "relative rounded-full px-3 py-2 text-sm transition-colors",
-                  isActive(item.href) ? "text-paper" : "text-slate-400 hover:text-paper",
+                  light
+                    ? isActive(item.href) ? "text-blue-700" : "text-slate-600 hover:text-ink"
+                    : isActive(item.href) ? "text-paper" : "text-slate-400 hover:text-paper",
                 )}
               >
                 {item.label}
-                {isActive(item.href) && <span className="absolute inset-x-3 -bottom-0.5 h-px bg-signal" aria-hidden />}
+                {isActive(item.href) && <span className={cn("absolute inset-x-3 -bottom-0.5 h-px", light ? "bg-blue-600" : "bg-signal")} aria-hidden />}
               </Link>
             </li>
           ))}
@@ -85,7 +89,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-paper ring-1 ring-white/15 lg:hidden"
+          className={cn("inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 lg:hidden", light ? "text-ink ring-slate-200" : "text-paper ring-white/15")}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -99,7 +103,7 @@ export function Header() {
       {open && (
         <motion.div
           id="mobile-menu"
-          className="overflow-hidden border-t border-white/10 bg-ink lg:hidden"
+          className={cn("overflow-hidden border-t lg:hidden", light ? "border-slate-200 bg-white" : "border-white/10 bg-ink")}
           initial={reduce ? false : { height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
@@ -113,7 +117,7 @@ export function Header() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "flex items-center justify-between border-b border-white/5 py-3.5 text-base",
-                    isActive(item.href) ? "text-signal" : "text-slate-200",
+                    light ? isActive(item.href) ? "text-blue-700" : "text-slate-700" : isActive(item.href) ? "text-signal" : "text-slate-200",
                   )}
                 >
                   {item.label}
@@ -127,3 +131,4 @@ export function Header() {
     </header>
   );
 }
+

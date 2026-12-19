@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { repos, repoModeLabel } from "@/content/projects";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, CirclePlay } from "lucide-react";
+import { repos, repoModeLabel, miniVLA } from "@/content/projects";
 import { siteConfig } from "@/content/siteConfig";
-import { Container, PageHeader, SectionHeading, ButtonLink } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { RepoCard } from "@/components/Cards";
-import { Reveal } from "@/components/Reveal";
+import { MiniVLALinks } from "@/components/MiniVLALinks";
+import { asset } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Projects & Code",
@@ -12,77 +14,78 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects/" },
 };
 
+const groups = [
+  { id: "research-software", category: "robotics", title: "Robot systems" },
+  { id: "teaching-code", category: "teaching", title: "Robotics labs" },
+  { id: "applied-ai", category: "ai", title: "Applied AI" },
+];
+
 export default function ProjectsPage() {
-  const [lead, ...research] = repos.filter((r) => r.featured && r.category === "robotics");
-  const teaching = repos.filter((r) => r.category === "teaching");
-  const ai = repos.filter((r) => r.category === "ai");
+  const featured = repos.find((r) => r.id === "minivla")!;
   return (
-    <>
-      <PageHeader
-        label="Projects & Code"
-        title="Working systems, open code."
-        intro="Research software, teaching packages and applied AI projects. Every card says whether the work runs on a physical robot, in simulation, or as software only."
-      >
-        <div className="mt-8">
-          <ButtonLink href={siteConfig.links.github}>github.com/sh1755</ButtonLink>
+    <div className="bg-white">
+      <Container className="pt-28 sm:pt-32">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Projects &amp; Code</h1>
+          <a href={siteConfig.links.github} className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-blue-700">
+            github.com/sh1755 <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
         </div>
-      </PageHeader>
-
-      <section aria-labelledby="research-software" className="bg-paper">
-        <Container className="py-20 lg:py-24">
-          <Reveal>
-            <SectionHeading label="Research software" title={<span id="research-software">Robot systems</span>} />
-          </Reveal>
-          <div className="mt-12">
-            <Reveal>
-              <RepoCard r={lead} large />
-            </Reveal>
+        <section id="minivla" aria-labelledby="mini-title" className="grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-14">
+          <div>
+            <p className="label flex items-center gap-3 text-blue-700"><span className="h-px w-9 bg-blue-600" />Featured project</p>
+            <h2 id="mini-title" className="mt-5 text-6xl font-semibold tracking-[-0.06em] sm:text-7xl">Mini<span className="text-blue-600">VLA</span></h2>
+            <p className="mt-4 text-xl font-medium tracking-tight sm:text-2xl">Learning to grasp from demonstrations</p>
+            <p className="mt-4 max-w-lg leading-relaxed text-slate-600">
+              “Pick up the blue cube.” MiniVLA uses the instruction, a camera image and the gripper’s position to predict how to move and when to close the gripper.
+            </p>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
+              The model completes picks in PyBullet. The Franka Panda lab video shows a human-guided demonstration used for validation.
+            </p>
+            <div className="mt-7"><MiniVLALinks /></div>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+              {featured.links?.map(({ label, href }) => (
+                <a key={href} href={href} className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-blue-700 hover:underline">
+                  {label} <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {research.map((r, i) => (
-              <Reveal key={r.id} delay={i * 0.05}>
-                <RepoCard r={r} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="teaching-code" className="border-t border-paper-line bg-paper-2">
-        <Container className="py-20 lg:py-24">
-          <Reveal>
-            <SectionHeading
-              label="Research-led teaching"
-              title={<span id="teaching-code">Teaching packages</span>}
-              intro="Control a Unitree robot dog or humanoid in MuJoCo, then explore mapping, navigation and manipulation in PyBullet and ROS 2."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {teaching.map((r, i) => (
-              <Reveal key={r.id} delay={i * 0.05}>
-                <RepoCard r={r} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="applied-ai" className="bg-paper">
-        <Container className="py-20 lg:py-24">
-          <Reveal>
-            <SectionHeading label="Applied AI" title={<span id="applied-ai">Retrieval and language systems</span>} intro="NLP and retrieval-augmented generation projects outside robotics, built with local models and vector search." />
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {ai.map((r, i) => (
-              <Reveal key={r.id} delay={i * 0.05}>
-                <RepoCard r={r} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section id="all" aria-labelledby="all-repos" className="border-t border-paper-line bg-paper-2">
+          <figure>
+            <a href={miniVLA.website} aria-label="Visit the MiniVLA project website" className="group block overflow-hidden rounded-3xl bg-slate-100">
+              <Image src={asset("/minivla-arm.webp")} width={1280} height={1174} priority
+                alt="Illustration of a robot arm reaching for a blue cube among five coloured cubes"
+                className="mx-auto h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]" />
+            </a>
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+              <span className="text-slate-500">Illustration · Five-colour picking task</span>
+              <a href={miniVLA.website + "#lab"} className="inline-flex items-center gap-2 font-medium text-blue-700 hover:underline">
+                <CirclePlay aria-hidden className="h-4 w-4" /> Watch lab demo
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+        <nav aria-label="Project categories" className="flex flex-wrap gap-x-7 gap-y-3 border-y border-slate-200 py-5 text-sm font-medium">
+          {[...groups, { id: "all", title: "All repositories" }].map(({ id, title }) => (
+            <a key={id} href={`#${id}`} className="inline-flex items-center gap-2 text-slate-700 hover:text-blue-700">
+              {title} <ArrowDown className="h-4 w-4 text-blue-600" aria-hidden />
+            </a>
+          ))}
+        </nav>
+        {groups.map(({ id, category, title }) => (
+          <section key={id} aria-labelledby={id} className="py-12 sm:py-16">
+            <h2 id={id} className="text-3xl font-semibold tracking-tight">{title}</h2>
+            <div className="mt-7 grid gap-6 md:grid-cols-2">
+              {repos.filter((r) => r.category === category && r.id !== featured.id).map((r) => (
+                <div key={r.id} className={r.video ? "md:col-span-2" : "min-w-0"}>
+                  <RepoCard r={r} large={Boolean(r.video)} />
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </Container>
+      <section id="all" aria-labelledby="all-repos" className="border-t border-paper-line bg-white">
         <Container className="py-20">
           <h2 id="all-repos" className="text-2xl font-semibold tracking-tight">
             All repositories
@@ -111,7 +114,7 @@ export default function ProjectsPage() {
                   <tr key={r.id}>
                     <td className="px-5 py-4">
                       <p className="font-medium text-ink">{r.title}</p>
-                      <p className="font-mono text-xs text-slate-400">{r.name}</p>
+                      <p className="font-mono text-xs text-slate-500">{r.name}</p>
                     </td>
                     <td className="px-5 py-4 text-slate-600">{repoModeLabel[r.mode]}</td>
                     <td className="px-5 py-4 text-slate-600">{r.tags.slice(0, 3).join(", ")}</td>
@@ -128,6 +131,7 @@ export default function ProjectsPage() {
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }
+
