@@ -34,7 +34,7 @@ export const experience: Organisation[] = [
       { title: "PhD Researcher in Robotics and AI", period: "Feb 2023 – Jun 2026" },
     ],
     summary:
-      "Doctoral research on multimodal human–robot interaction in the AI Robotics (AIR) Lab, followed by research and teaching appointments in the School of Architecture, Technology and Engineering. Teaching spans programming, machine learning, robotics and control.",
+      "Doctoral research on multimodal human–robot interaction in the AI Robotics (AIR) Lab, followed by research and teaching appointments in the School of Architecture, Technology and Engineering. Teaching focuses on robot modelling and simulation, kinematics, dynamics, motion control and human–robot interaction.",
   },
   {
     id: "kaplan",
@@ -43,7 +43,7 @@ export const experience: Organisation[] = [
     kind: "Academic",
     roles: [{ title: "Academic Lecturer / Sessional Tutor", period: "Jan 2024 – Jul 2026" }],
     summary:
-      "Taught physics, mathematics, engineering and programming to international foundation and pathway students preparing for UK undergraduate study.",
+      "Supported international foundation students preparing for undergraduate study in the UK.",
   },
   {
     id: "bosch",
@@ -83,3 +83,4 @@ export const journey = [
   { period: "2024 – 2025", title: "International research", text: "Papers and talks at ICRA@40 (Rotterdam), the German Robotics Conference (Nuremberg), IEEE ICARM (Portsmouth) and AIRoC (Abu Dhabi)." },
   { period: "2026", title: "PhD awarded", text: "Research Officer from April, PhD awarded in June, and Lecturer in Robotics, Automation and Control Engineering from September." },
 ];
+

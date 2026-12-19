@@ -17,7 +17,7 @@ export const profile = {
   bio: [
     "I am a Lecturer in Robotics, Automation and Control Engineering at the University of Brighton, where I completed my PhD on machine-learning-driven multimodal control for human–robot interaction (awarded June 2026). I am a member of the university's AI Robotics (AIR) Lab.",
     "My path into robotics started in mechanical engineering. A machine-design master's at Jamia Millia Islamia led to early work on modelling multi-finger robotic grippers, and a period as a simulation engineer at Bosch Global Software Technologies gave me an industrial grounding in finite-element modelling and vibration analysis before I moved to Brighton for doctoral research.",
-    "Today my work connects perception, language and control: gesture-driven manipulation, multilingual language-to-action pipelines, energy-aware trajectory planning and, more recently, structured action grammars for recoverable robot skills. Alongside research, I teach programming, machine learning and robotics, and I try to make each module as hands-on as the lab itself.",
+    "Today my work connects perception, language and control: gesture-driven manipulation, multilingual language-to-action pipelines, energy-aware trajectory planning and, more recently, structured action grammars for recoverable robot skills. In my teaching, students use simulation to explore robot kinematics, dynamics, motion control and human–robot interaction.",
   ],
   interests: [
     "Human–robot interaction",
@@ -52,10 +52,10 @@ export const education = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Robot control", items: ["ROS 2 Humble", "MoveIt 2", "MoveIt Servo", "libfranka", "Kinematics", "PID control", "Motion planning"] },
+  { group: "Robot control", items: ["ROS 2 Humble", "MoveIt 2", "MoveIt Servo", "libfranka", "Robot modelling", "Forward and inverse kinematics", "Robot dynamics", "Motion control", "PID control", "Motion planning"] },
   { group: "Robot learning", items: ["PyTorch", "TensorFlow", "CNNs", "GRUs", "Imitation learning", "Reinforcement learning", "Vision–language–action models"] },
   { group: "Perception & language", items: ["OpenCV", "MediaPipe", "RealSense D435i", "Hand and body tracking", "LLMs", "VLMs", "Retrieval-augmented generation"] },
   { group: "Mapping & navigation", items: ["EKF-SLAM", "Graph SLAM", "ICP scan matching", "Occupancy grids", "Nav2", "TF2"] },
   { group: "Simulation & visualisation", items: ["PyBullet", "MuJoCo", "Gazebo", "NVIDIA Isaac Sim / Isaac Lab", "RViz 2"] },
-  { group: "Programming & tools", items: ["Python", "C++", "MATLAB", "Git", "Linux", "REST APIs"] },
+  { group: "Programming & tools", items: ["Python", "C++", "MATLAB", "Git", "Linux"] },
 ];

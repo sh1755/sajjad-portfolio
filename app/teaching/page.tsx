@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GraduationCap, FlaskConical, Code2, MessageSquareText, Award } from "lucide-react";
-import { teachingPhilosophy, currentTeaching, pastTeaching, practice, workshops } from "@/content/teaching";
+import { teachingPhilosophy, teachingAreas, practice, workshops } from "@/content/teaching";
 import { repos } from "@/content/projects";
 import { awards } from "@/content/awards";
 import { Container, SectionHeading, SectionLabel, Tag } from "@/components/ui";
@@ -9,7 +9,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Teaching",
-  description: "Teaching in robotics, machine learning and programming at the University of Brighton, with MuJoCo, PyBullet and ROS 2 teaching resources.",
+  description: "Robot modelling, simulation, kinematics, dynamics, motion planning, control and human–robot interaction at the University of Brighton, with MuJoCo, PyBullet and ROS 2 teaching resources.",
   alternates: { canonical: "/teaching/" },
 };
 
@@ -28,7 +28,7 @@ export default function TeachingPage() {
             <SectionLabel>Teaching</SectionLabel>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">From equations to running robots.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700">
-              Lecturer in Robotics, Automation and Control Engineering at the University of Brighton, teaching across robotics, machine learning and programming.
+              At the University of Brighton, I teach students how to model a robot, plan and control its motion, and design ways for people to interact with it.
             </p>
           </div>
           <blockquote className="rounded-2xl bg-ink p-8 text-paper">
@@ -57,45 +57,23 @@ export default function TeachingPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="modules" className="border-t border-paper-line bg-paper-2">
-        <Container className="grid gap-14 py-20 lg:grid-cols-[1fr_1.5fr] lg:py-24">
-          <Reveal>
-            <SectionHeading
-              label="Teaching · 2026–27"
-              title={<span id="modules">University of Brighton</span>}
-              intro="In my robotics labs, students can ask a simulated Unitree G1 to wave or program a Go2 to follow a route. They then use timing and tracking data to explain how well the robot performed."
-            />
-          </Reveal>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {currentTeaching.map((m, i) => (
-              <Reveal key={m.title} delay={(i % 2) * 0.04}>
-                <li className="flex h-full flex-col rounded-xl bg-white p-5 ring-1 ring-paper-line">
-                  <p className="font-semibold leading-snug">{m.title}</p>
-                  <p className="mt-1 text-sm text-slate-500">
-                    {m.context}
-                    {m.level ? ` · ${m.level}` : ""}
-                  </p>
-                  {m.topics && <p className="mt-3 text-sm leading-relaxed text-slate-700">{m.topics.join(" ")}</p>}
-                </li>
+      <section aria-labelledby="areas" className="border-t border-paper-line bg-paper-2">
+        <Container className="py-20 lg:py-24">
+          <SectionHeading
+            label="University of Brighton"
+            title={<span id="areas">Robotics teaching areas</span>}
+            intro="In the lab, students apply these topics to robot arms, the Unitree Go2 quadruped and the G1 humanoid using ROS 2 and simulation."
+          />
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {teachingAreas.map((area, i) => (
+              <Reveal key={area.title} delay={(i % 3) * 0.04}>
+                <article className="h-full rounded-xl bg-white p-6 ring-1 ring-paper-line">
+                  <h3 className="text-lg font-semibold leading-snug">{area.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700">{area.text}</p>
+                </article>
               </Reveal>
             ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="past" className="bg-paper">
-        <Container className="grid gap-14 py-20 lg:grid-cols-[1fr_1.5fr] lg:py-24">
-          <Reveal>
-            <SectionHeading label="Previous teaching" title={<span id="past">Foundation and undergraduate teaching</span>} />
-          </Reveal>
-          <ul className="space-y-3">
-            {pastTeaching.map((m) => (
-              <li key={m.title} className="rounded-xl bg-white p-6 ring-1 ring-paper-line">
-                <p className="font-semibold">{m.title}</p>
-                <p className="mt-1 text-sm text-slate-500">{m.context}</p>
-              </li>
-            ))}
-          </ul>
+          </div>
         </Container>
       </section>
 

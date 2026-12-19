@@ -4,11 +4,11 @@
  */
 export const teachingPhilosophy = {
   quote:
-    "I connect robotics and AI theory with programming, simulation and hands-on experimentation, helping students understand both the mathematical principles and their implementation in real systems.",
+    "I ask students to predict how a robot will move, test their prediction in simulation and explain any difference they see.",
   principles: [
     {
       title: "Theory you can run",
-      text: "Every equation on a slide should have a counterpart students can execute — a kinematics derivation becomes a ROS 2 node, a loss function becomes a training curve they can break and fix.",
+      text: "Students work out where a robot arm should reach, then check their calculations with a ROS 2 node.",
     },
     {
       title: "Simulation before hardware",
@@ -21,55 +21,39 @@ export const teachingPhilosophy = {
   ],
 };
 
-export interface TeachingArea {
-  title: string;
-  context: string;
-  level?: string;
-  topics?: string[];
-}
-
-export const currentTeaching: TeachingArea[] = [
+export const teachingAreas = [
   {
-    title: "Human–Robot Interaction",
-    context: "RO603 · Lectures and labs",
-    topics: ["Plan a robot arm’s path and test how it responds to gestures or speech.", "Measure response time and task success in simulation."],
+    title: "Robot modelling and simulation",
+    text: "Build a model from links and joints, set joint limits and test the robot’s range of motion in PyBullet or MuJoCo.",
   },
   {
-    title: "Enterprise Networking",
-    context: "EO601 · Practical labs",
-    topics: ["Write Python scripts to query APIs and process network data.", "Explore automation, virtualisation and software-defined networking."],
+    title: "Human–robot interaction (HRI)",
+    text: "In RO603, students use gestures or speech to command a robot and measure response time and task success.",
   },
   {
-    title: "Cyber Security",
-    context: "XE774 · Guest teaching",
-    topics: ["Examine common threats and discuss how to recognise suspicious behaviour."],
+    title: "Robot kinematics",
+    text: "Calculate the gripper pose from joint angles, then solve the inverse problem to reach a target.",
   },
   {
-    title: "ROS 2 Bootcamp",
-    context: "Six-week practical series",
-    topics: ["Connect publishers and subscribers, inspect coordinate frames in RViz and test robot motion in simulation."],
-  },
-];
-
-export const pastTeaching: TeachingArea[] = [
-  { title: "Machine Learning", context: "University of Brighton · Level 6" },
-  { title: "Introduction to Programming (CI401) and Working in the Computing Industry (CI453)", context: "University of Brighton · Teaching assistant" },
-  {
-    title: "Physics, Mathematics, Engineering and Programming",
-    context: "Kaplan International Pathways",
+    title: "Robot dynamics",
+    text: "Explore how gravity, inertia and payload affect the joint torques needed to move a robot arm.",
   },
   {
-    title: "Mechanical Engineering",
-    context: "Undergraduate teaching, India",
+    title: "Motion planning",
+    text: "Plan a collision-free path around obstacles with MoveIt 2 and inspect the resulting trajectory in RViz.",
+  },
+  {
+    title: "Motion control",
+    text: "Tune a feedback controller and compare the commanded and measured trajectories to assess tracking error and overshoot.",
   },
 ];
 
 export const practice = [
-  { title: "Project mentoring", text: "Guiding undergraduate and postgraduate projects in robotics, computer vision and applied machine learning, from scoping to write-up." },
+  { title: "Project mentoring", text: "Guiding undergraduate and postgraduate projects in robot modelling, control and human–robot interaction, from scoping to write-up." },
   { title: "Laboratory demonstrations", text: "Live demonstrations on the Franka Emika Panda and in simulation, so students see planning, control and safety behaviour in practice." },
   { title: "Practical coding exercises", text: "Short, incremental exercises in Python and ROS 2 that students extend week by week." },
   { title: "Assessment and feedback", text: "Coursework and practical assessment with written feedback focused on the next improvement." },
 ];
 
-export const workshops = ["Gesture control with MediaPipe and ROS 2", "SLAM for mobile robots", "Forward and inverse kinematics", "MoveIt 2 motion planning", "Robot simulation in RViz and PyBullet", "Python for engineers"];
+export const workshops = ["Gesture control with MediaPipe and ROS 2", "SLAM for mobile robots", "Forward and inverse kinematics", "MoveIt 2 motion planning", "Robot simulation in MuJoCo and PyBullet", "ROS 2 for robot control"];
 
