@@ -11,7 +11,7 @@ export const profile = {
   },
   tagline: "Building robots that understand people.",
   intro:
-    "I am a Lecturer and Robotics & AI Researcher at the University of Brighton. My work explores how robotic systems can perceive human gestures, understand natural language, plan actions and interact safely with the physical world.",
+    "I teach robotics at the University of Brighton. My research explores how robots learn from demonstrations, respond to gestures and follow spoken instructions.",
   researchStatement:
     "My research sits where human perception meets robot control. I build systems that turn what people do and say — a hand gesture, a body movement, a spoken instruction in English or German — into safe, executable motion on a 7-DoF Franka Emika Panda. The work combines learned perception, language models and classical robotics: kinematics, trajectory generation, motion planning and compliant control.",
   bio: [
