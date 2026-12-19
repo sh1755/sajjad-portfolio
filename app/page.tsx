@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
+import { repos } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { siteConfig } from "@/content/siteConfig";
 import { themes, caseStudies, flagshipSlugs, researchFocusGroups } from "@/content/research";
@@ -17,6 +18,7 @@ import { Reveal } from "@/components/Reveal";
 import { asset } from "@/lib/utils";
 
 export default function HomePage() {
+  const recent = ["minivla", "husky-slam", "turtlebot4-slam"].map((id) => repos.find((r) => r.id === id)!);
   const flagships = flagshipSlugs.map((s) => caseStudies.find((c) => c.slug === s)!);
   const selected = publications.filter((p) => p.featured && p.type !== "thesis").slice(0, 5);
   const airoc = events.find((e) => e.featured)!;
@@ -66,8 +68,8 @@ export default function HomePage() {
                 <ButtonLink href="/publications/" variant="ghost">
                   Publications
                 </ButtonLink>
-                <ButtonLink href={siteConfig.links.github} variant="ghost">
-                  GitHub
+                <ButtonLink href="/contact/" variant="ghost">
+                  Contact me
                 </ButtonLink>
                 {siteConfig.cvPath && (
                   <ButtonLink href={asset(siteConfig.cvPath)} variant="ghost">
@@ -93,6 +95,46 @@ export default function HomePage() {
               </p>
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      <section aria-labelledby="latest" className="border-b border-paper-line bg-white">
+        <Container className="py-14 sm:py-20">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <h2 id="latest" className="text-3xl font-semibold tracking-tight sm:text-4xl">Latest projects</h2>
+            <Link href="/projects/" className="inline-flex items-center gap-2 text-sm font-medium text-signal-deep hover:underline">
+              All projects and code <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2 lg:grid-rows-2">
+            {recent.map((project, i) => (
+              <Link key={project.id} href={`/projects/#${project.id}`}
+                className={`group relative flex flex-col justify-center overflow-hidden rounded-2xl p-6 transition-shadow hover:shadow-lg sm:p-8 ${i === 0 ? "bg-ink text-paper lg:row-span-2" : i === 1 ? "bg-cyan-50" : "bg-indigo-50"}`}>
+                {i === 0 && (
+                  <div className="relative mb-6">
+                    <div className="grid-lines absolute inset-0" aria-hidden />
+                    <svg viewBox="0 0 360 150" className="relative mx-auto w-full max-w-sm" aria-hidden="true">
+                      <path d="M180 0V35M150 80V44H210V80" stroke="#94a3b8" strokeWidth="9" fill="none" />
+                      <rect x="144" y="22" width="72" height="25" rx="6" fill="#e2e8f0" />
+                      <path d="M165 35H195" stroke="#0891b2" strokeWidth="4" />
+                      {["#fb7185","#4ade80","#22d3ee","#fbbf24","#a78bfa"].map((color, n) => (
+                        <g key={color} transform={`translate(${44 + n * 68} ${n === 2 ? 56 : 90})`} fill={color}>
+                          <path d="M0 0L23 11V37L0 49L-23 37V11Z" />
+                          <path d="M-23 11L0 22V49L-23 37Z" fill="#000" opacity=".18" />
+                          <path d="M23 11L0 22V49L23 37Z" fill="#000" opacity=".36" />
+                        </g>
+                      ))}
+                    </svg>
+                  </div>
+                )}
+                <span className={`label ${i === 0 ? "text-signal" : "text-slate-600"}`}>{["Robot learning", "Python lab", "ROS 2 lab"][i]}</span>
+                <h3 className="mt-3 flex items-start justify-between gap-4 text-xl font-semibold tracking-tight">
+                  {project.title}<ArrowRight className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
+                </h3>
+                <p className={`mt-2 text-sm leading-relaxed ${i === 0 ? "text-slate-300" : "text-slate-600"}`}>{project.problem}</p>
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
 

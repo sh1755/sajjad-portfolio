@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Projects & Code",
-  description: "Research software and teaching repositories: Franka Panda gesture control, action grammars, LLM-driven HRI, ROS 2 MoveIt and kinematics examples.",
+  description: "Research software and teaching repositories: MiniVLA, SLAM, Franka Panda gesture control, action grammars, LLM-driven HRI, ROS 2 MoveIt and kinematics examples.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
             <SectionHeading
               label="Research-led teaching"
               title={<span id="teaching-code">Teaching packages</span>}
-              intro="Self-contained ROS 2 exercises written for students. Both run in simulation only and say so in their documentation."
+              intro="Explore mapping, navigation and robotic arms in simulation. Start with Python and PyBullet or work through the ROS 2 labs."
             />
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -87,8 +87,8 @@ export default function ProjectsPage() {
           <h2 id="all-repos" className="text-2xl font-semibold tracking-tight">
             All repositories
           </h2>
-          <p className="mt-2 text-sm text-slate-500">Snapshot of public repositories, October 2026. Empty or placeholder repositories are not listed.</p>
-          <div className="mt-8 overflow-x-auto rounded-xl bg-white ring-1 ring-paper-line">
+          <p className="mt-2 text-sm text-slate-500">Browse the tools and source code for each project.</p>
+          <div className="relative mt-8 overflow-x-auto rounded-xl bg-white ring-1 ring-paper-line">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="border-b border-paper-line text-xs uppercase tracking-wider text-slate-500">
                 <tr>

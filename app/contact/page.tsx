@@ -39,9 +39,22 @@ export default function ContactPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-8 max-w-2xl text-sm leading-relaxed text-slate-500">
-            Prospective research students: please include a short description of your background and the problem you would like to work on.
-          </p>
+          <h2 className="mt-14 text-3xl font-semibold tracking-tight">What would you like to discuss?</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              ["Research collaboration", "Tell me about your research question, the robot or dataset you work with and where our interests overlap."],
+              ["Student project", "Share your course, the problem you want to solve and any equipment or software you have access to."],
+              ["Talk or workshop", "Include the topic, audience, proposed date and whether the session is online or in person."],
+            ].map(([topic, hint]) => (
+              <a key={topic} href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(topic)}`}
+                className="group rounded-2xl bg-white p-6 ring-1 ring-paper-line transition-shadow hover:ring-signal-deep">
+                <h3 className="flex items-center gap-2 font-semibold text-signal-deep group-hover:underline">
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden />{topic}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{hint}</p>
+              </a>
+            ))}
+          </div>
         </Container>
       </section>
     </>
