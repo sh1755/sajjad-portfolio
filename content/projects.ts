@@ -1,6 +1,6 @@
 /**
  * Software portfolio. Descriptions are written from each repository's README
- * and source (snapshot: 31 October 2026). `mode` makes the hardware/simulation
+ * and source. `mode` makes the hardware/simulation
  * distinction explicit on every card.
  */
 export type RepoMode = "physical" | "simulation" | "software" | "mixed";
@@ -53,6 +53,57 @@ export const repos: Repo[] = [
       "MoveIt Servo handles collision checking, joint limits and singularities",
       "Dry-run mode that sends no robot commands",
     ],
+  },
+  {
+    id: "minivla",
+    name: "MiniVLA-Embodied-AI-Robotic-Manipulation",
+    title: "MiniVLA · Learning to pick up a cube",
+    url: "https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation",
+    problem: "Can a robot learn which cube to pick up from a camera image, a short instruction and a few demonstrations?",
+    solution: "I trained a vision–language–action model to predict the next movement and whether to close the gripper. It completes picks in a five-colour PyBullet scene. On the Franka Panda, I recorded demonstrations and previewed predictions live. Autonomous grasping on hardware is still unverified.",
+    tags: [
+      "Imitation learning",
+      "PyBullet",
+      "Franka Panda"
+    ],
+    mode: "mixed",
+    status: "Research prototype",
+    category: "robotics",
+    featured: true
+  },
+  {
+    id: "husky-slam",
+    name: "Husky-Python-SLAM",
+    title: "Husky · Mapping with Python",
+    url: "https://github.com/sh1755/Husky-Python-SLAM",
+    problem: "How can a mobile robot draw a map when its wheel measurements drift?",
+    solution: "In this lab, you implement an extended Kalman filter to correct the estimated robot pose using landmarks, then build an occupancy grid from LiDAR scans. The simulation runs without ROS 2.",
+    tags: [
+      "Python",
+      "EKF-SLAM",
+      "PyBullet"
+    ],
+    mode: "simulation",
+    status: "Teaching lab",
+    category: "teaching",
+    featured: true
+  },
+  {
+    id: "turtlebot4-slam",
+    name: "TurtleBot4-ROS2-Gazebo-SLAM-Comparison",
+    title: "TurtleBot4 · Comparing three mapping methods",
+    url: "https://github.com/sh1755/TurtleBot4-ROS2-Gazebo-SLAM-Comparison",
+    problem: "How does the choice of mapping algorithm change the map of the same room?",
+    solution: "Compare wheel odometry, ICP scan matching and graph SLAM in Gazebo. Inspect the maps in RViz, then use a saved map for localisation and navigation with Nav2.",
+    tags: [
+      "ROS 2",
+      "Gazebo",
+      "Nav2"
+    ],
+    mode: "simulation",
+    status: "Teaching lab",
+    category: "teaching",
+    featured: true
   },
   {
     id: "pgag",
