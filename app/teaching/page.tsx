@@ -9,7 +9,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Teaching",
-  description: "Teaching in robotics, machine learning and programming at the University of Brighton, with research-led ROS 2 teaching resources.",
+  description: "Teaching in robotics, machine learning and programming at the University of Brighton, with MuJoCo, PyBullet and ROS 2 teaching resources.",
   alternates: { canonical: "/teaching/" },
 };
 
@@ -135,8 +135,8 @@ export default function TeachingPage() {
           <Reveal>
             <SectionHeading
               label="Teaching resources"
-              title={<span id="resources-title">ROS 2 exercises on GitHub</span>}
-              intro="Both packages target ROS 2 Humble on Ubuntu 22.04 and run entirely in simulation."
+              title={<span id="resources-title">Robotics labs on GitHub</span>}
+              intro="Use MuJoCo to study how the Unitree Go2 follows a path and how the G1 responds to speech. The other labs cover SLAM and robotic arms in Python and ROS 2."
             />
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
